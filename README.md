@@ -4,7 +4,7 @@ Este projeto faz parte do **Tech Challenge**, que engloba conhecimentos de todas
 
 ---
 
-## 📂 Estrutura do Projeto
+## 👂 Estrutura do Projeto
 
 ```
 .
@@ -23,18 +23,20 @@ Este projeto faz parte do **Tech Challenge**, que engloba conhecimentos de todas
 
 ---
 
-## 📝 Descrição dos Scripts
+## 📑 Descrição dos Scripts
 
 ### 1. `prepare_dataset/`
 - Lê o dataset `trn.json.gz`.
 - Limpa e normaliza títulos e descrições.
 - Remove duplicatas.
 - Gera prompts em inglês para o fine-tuning:
+
   ```text
   Question: <título>
   Context: Provide a short, clear, and informative product description in English.
   Answer:
   ```
+
 - Salva o dataset processado em `train_prepared.jsonl`.
 
 ### 2. `sft_lora.py`
@@ -62,7 +64,11 @@ Este projeto faz parte do **Tech Challenge**, que engloba conhecimentos de todas
 
 ## ⚙️ Como Executar
 
-### 1. Preparar dataset
+### 0. Preparar dataset
+1. Baixe o arquivo **Dataset AmazonTitles-1.3MM**: [Download](https://drive.google.com/file/d/12zH4mL2RX8iSvH0VCNnd3QxO4DzuHWnK/view)  
+2. Crie a pasta `data/` no projeto e coloque o arquivo **trn.json.gz** dentro dela.
+
+### 1. Processar dataset
 ```bash
 python src/prepare_dataset/prepare_dataset.py --input data/trn.json.gz --output data/train_prepared.jsonl
 ```
@@ -84,7 +90,7 @@ python src/eval.py
 
 ---
 
-## 🧰 Requisitos
+## 🧠 Requisitos
 
 - Python >= 3.9
 - Bibliotecas:
@@ -126,4 +132,3 @@ python src/eval.py
 - O projeto utiliza **LoRA** para reduzir o custo de treinamento e acelerar a convergência.
 - As descrições geradas são em inglês para manter consistência e compatibilidade com datasets internacionais.
 - O pipeline inclui limpeza automática de HTML, normalização de unidades e remoção de duplicatas.
-
