@@ -1,0 +1,6 @@
+# Dados
+data/*.jsonl
+data/*.gz
+
+# Checkpoints e outputs de treino
+outputs/
